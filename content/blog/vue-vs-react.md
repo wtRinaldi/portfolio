@@ -1,7 +1,8 @@
 ---
-date: '4.17.2025'
-description: 'Considering Vue over React'
-type: 'frameworks'
+title: "Vue vs React"
+date: '2025-04-17'
+description: 'How Vue''s v-model compares to React''s controlled inputs, and why the difference adds up in a large app.'
+type: 'code'
 img: '/vue_vs_react.svg'
 ---
 
@@ -40,8 +41,7 @@ Example of Data Flow in Vue Components
 ::
 
 ::Paragraph
-Consider a scenario where a child component updates data consumed by both its parent and grandchild.
-In this setup, all levels of the component hierarchy share and update the state using a simple `v-model`.
+Consider a parent component that owns a piece of state and passes it to a child input component. The child needs to read the value and update it.
 ::
 
 ::CodeBlock
@@ -52,13 +52,32 @@ In this setup, all levels of the component hierarchy share and update the state 
 </template>
 
 <script setup>
+  import { ref } from 'vue'
+
   const data = ref('')
 </script>
 ```
 ::
 
 ::CodeDescription
-Vue `v-model` (two-way binding)
+Vue `v-model` on a component (two-way binding)
+::
+
+::CodeBlock
+```vue
+// Vue Child.vue
+<template>
+    <input v-model="model" />
+</template>
+
+<script setup>
+  const model = defineModel()
+</script>
+```
+::
+
+::CodeDescription
+Since Vue 3.4, `defineModel()` gives the child a ref that reads the parent's value and emits updates when it changes.
 ::
 
 ::CodeBlock
@@ -66,12 +85,14 @@ Vue `v-model` (two-way binding)
 // Vue without shorthand Parent.vue
 <template>
     <VueChild
-      :value="data" 
-      @input="setData" 
+      :modelValue="data"
+      @update:modelValue="setData"
     />
 </template>
 
 <script setup>
+  import { ref } from 'vue'
+
   const data = ref('')
 
   function setData(val) {
@@ -82,7 +103,7 @@ Vue `v-model` (two-way binding)
 ::
 
 ::CodeDescription
-Vue without `v-model` (manual prop/event binding)
+What `v-model` expands to in Vue 3: a `modelValue` prop and an `update:modelValue` event. (In Vue 2 it was `value` and `input`.)
 ::
 
 ::ContentH2
@@ -90,14 +111,13 @@ Comparing to React
 ::
 
 ::Paragraph
-In React, achieving similar functionality requires the function and value to be passed, with explicit event handling and state management at each level of the component hierarchy.
-It is possible, however, to recreate the `v-model` pattern in React using a hook. 
+In React, achieving similar functionality requires the value and the setter to be passed separately, with explicit event handling in the child.
 ::
 
 ::CodeBlock
 ```jsx
 // React Parent.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ReactChild from './ReactChild';
 
 function ReactParent() {
@@ -115,11 +135,24 @@ function ReactParent() {
 ```
 ::
 
+::CodeBlock
+```jsx
+// React Child.jsx
+function ReactChild({ data, setData }) {
+  return (
+    <input
+      value={data}
+      onChange={(e) => setData(e.target.value)}
+    />
+  );
+}
+```
+::
+
 ::CodeDescription
-Notice instead of a single `v-model` passing both the event and value, both must be explicitly passed.
-I could do the very same thing in Vue by binding a `:value` and `@input`.
-`v-model` is simply shorthand that combines these attributes to simplify code.
-Thus, React and Vue are identical in this pattern.
+Notice that instead of a single `v-model` carrying both the value and the update, both must be passed and wired up explicitly.
+I could do exactly the same thing in Vue by binding `:modelValue` and `@update:modelValue` by hand.
+Underneath, both frameworks follow the same one-way data flow. Vue just packages the pattern into a single directive.
 ::
 
 ::ContentH2
@@ -127,7 +160,7 @@ Conclusion
 ::
 
 ::Paragraph
-Yes, this is a small amount of code for this single instance but repeat this pattern hundreds of times in a large app and it becomes clear that Vue has the more graceful approach.
+Yes, this is a small amount of code for a single instance, but repeat this pattern hundreds of times in a large app and it becomes clear that Vue has the more graceful approach.
 While both Vue and React have their merits, Vue's simplicity and built-in features like `v-model` make it an appealing choice for new projects or when refactoring existing ones.
 ::
 

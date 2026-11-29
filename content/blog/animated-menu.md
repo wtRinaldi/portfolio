@@ -1,8 +1,11 @@
 ---
-date: '3.20.2024'
+title: "Animated Hamburger Menu with Tailwind"
+date: '2024-03-20'
 description: 'Simple animated menu dropdown with Vue & Tailwind CSS'
 type: 'code'
 img: '/menu.svg'
+# Hidden from /blog; page stays live so existing links keep working
+unlisted: true
 ---
 
 ::ContentH1

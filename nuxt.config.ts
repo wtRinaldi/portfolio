@@ -3,7 +3,12 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/'], // routes to prerender
+      routes: [
+        '/',
+        // Unlisted blog posts: nothing links to them, so the crawler won't find them.
+        // Listed here so their URLs keep working as static pages.
+        '/blog/animated-menu'
+      ],
       ignore: ['/fullstack-test'] // routes to not prerender
     }
   },

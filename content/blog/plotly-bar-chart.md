@@ -1,8 +1,10 @@
 ---
-date: '1.09.2026'
-description: 'Floating, Grouped, Stacked: Overcoming Plotly’s Limitations'
+title: "Floating, Grouped, Stacked Bar Charts in PlotlyJS"
+date: '2026-01-09'
+description: 'Building a banded range chart Plotly has no built-in trace for, using bar base and offsetgroup.'
 type: 'code'
-img: '/chart-img.jpg'
+img: '/plotly-floating-bars.png'
+featured: true
 ---
 
 ::ContentH1
@@ -10,170 +12,188 @@ Floating, Grouped, Stacked Bar Charts in PlotlyJS
 ::
 
 ::SubTitle
-How to create non-standard stacked grouped floating bar charts in PlotlyJS with repeated labels and custom logic
+Building a grouped, banded range chart from plain bar traces, with no spacer segments and no special cases for negative values
 ::
 
+![Grouped range chart comparing hours to resolve for "Our team" and "All teams" across four quarters. Each bar floats from the minimum to the maximum, with a solid band for the middle 50% and a dark line at the median.](/plotly-floating-bars.png){.rounded-xl .border .border-gray-200 .mb-8}
+
 ::Paragraph
-PlotlyJS doesn’t natively support stacked grouped floating bar charts. The visualization I needed required:
+A recent project needed a chart that compares two groups across several time periods. For each group and period, it had to show the whole spread of the data at a glance:
 ::
 
 ::Indent
-- Grouped bars (e.g., “My Data” vs comparison data)
-- Stacked segments within each bar
-- Floating bars (bars that don’t start at zero)
-- Percentile-driven segments (min, 25th, median, 75th, max)
-- Correct handling of negative values
-- A visually fixed median line
+- **Floating bars** that start at the minimum, not at zero
+- **Two shaded bands**: a light band for the full range (minimum to maximum) and a solid band for the middle 50% (25th to 75th percentile)
+- **A median marker** inside each bar
+- **Grouped bars**, one per group, side by side in each period
+- **Negative values** handled correctly
 ::
 
 ::ContentH2
-Component Inputs: Props
+Why not a box plot?
 ::
 
 ::Paragraph
-The component receives three main inputs:
+Plotly does have a `box` trace, and it accepts precomputed statistics (`q1`, `median`, `q3`, `lowerfence`, `upperfence`). If whiskers work for your design, use it. Ours called for filled bands all the way from the minimum to the maximum, and a box plot always draws that outer range as thin whisker lines. So I built the chart from bars instead.
+::
+
+::ContentH2
+The idea: one bar per band
+::
+
+::Paragraph
+Plotly bar traces accept a `base`: the value a bar starts from. With `base`, a bar can float anywhere on the axis, so each band becomes its own bar. `base` is where the band starts, and `y` is its height. Two more settings do the rest:
+::
+
 ::Indent
-- `plotData`: Array of objects containing percentile values, metadata, and a `myData` flag
-- `labelKey`: Field used to generate X-axis labels
-- `isLightMode`: Boolean controlling light/dark mode
-::
-These inputs make the component reusable across different datasets
+- `offsetgroup` puts every band of a series in the same horizontal slot, so the bands line up as one bar.
+- `barmode: 'group'` places each series' slot side by side.
 ::
 
 ::ContentH2
-Generating X-axis Labels and Repeating Them
-::
-
-::Paragraph
-Each bar is aligned using its X-axis label. To render multiple stacked segments per bar, the same label is repeated once for each segment in the stack. Each bar has six segments (transparent base, lower 75%, lower 25%, median placeholder, upper 25%, upper 75%), so each label is repeated six times
+The data
 ::
 
 ::CodeBlock
 ```ts
-const uniqueSetOfXAxisLabels = computed(() =>
-  new Set(plotData.value.map(obj => t(String(obj[labelKey.value]).toLowerCase())))
-);
+interface Row {
+  label: string;   // x-axis category, e.g. 'Q1'
+  min: number;
+  p25: number;
+  median: number;
+  p75: number;
+  max: number;
+}
 
-const xAxisLabels = computed(() =>
-  Array.from(uniqueSetOfXAxisLabels.value).flatMap(label =>
-    Array(6).fill(addLineBreaks(label))
-  )
-);
+interface Series {
+  name: string;    // e.g. 'Our team'
+  color: string;
+  rows: Row[];
+}
 ```
 ::
 
-::ContentH2
-Splitting Data Into Groups
+::CodeDescription
+One row per period, already summarized. The chart never sees the raw data points, which keeps the chart code small and easy to test.
 ::
 
-::Paragraph
-The data is separated into `myData` and comparison groups. Each group is rendered as a separate Plotly trace to enable grouped bars
+::ContentH2
+Building the bands
 ::
 
 ::CodeBlock
 ```ts
-const chartData = computed(() => [
-  plotData.value.filter(obj => obj.myData),
-  plotData.value.filter(obj => !obj.myData)
-]);
+function bandTraces({ name, color, rows }: Series) {
+  const x = rows.map(r => r.label);
+
+  // One bar per band: `base` is where it starts, `y` is its height.
+  const band = (from: keyof Row, to: keyof Row, opacity: number, extra = {}) => ({
+    type: 'bar',
+    x,
+    base: rows.map(r => r[from]),
+    y: rows.map(r => (r[to] as number) - (r[from] as number)),
+    offsetgroup: name,        // same slot for every band of this series
+    legendgroup: name,
+    marker: { color, opacity },
+    hoverinfo: 'skip',
+    showlegend: false,
+    ...extra
+  });
+
+  return [
+    band('min', 'p25', 0.4),
+    band('p25', 'median', 1, { name, showlegend: true }),
+    band('median', 'p75', 1),
+    band('p75', 'max', 0.4)
+  ];
+}
 ```
 ::
 
+::CodeDescription
+Each series becomes four bar traces: light outer bands and solid inner bands. Only one inner band appears in the legend, so each series gets a single colored legend entry.
+::
+
 ::ContentH2
-Transforming Percentiles Into Stacked Segments
+Adding the median
 ::
 
 ::Paragraph
-Each bar is composed of six stacked segments:
-::Indent
-1. Transparent base → shifts bar for floating start
-2. Lower 75% segment
-3. Lower 25% segment
-4. Median placeholder → used to draw median line
-5. Upper 25% segment
-6. Upper 75% segment
-::
-Percentile values are transformed into relative stack heights so each segment represents a delta rather than an absolute value
+A bar is the wrong tool for a line. Instead, the median is a scatter trace using Plotly's `line-ew` marker, a short horizontal line. Since plotly.js 2.24, scatter traces support `offsetgroup` too. With `scattermode: 'group'`, each marker lands in the center of its series' bar.
 ::
 
 ::CodeBlock
 ```ts
-const lower25thHeight = median - twentyFifthPercentile;
-const upper25thHeight = seventyFifthPercentile - median;
-const baseSegment = { value: minimumValue, color: 'transparent' };
+function medianTrace({ name, rows }: Series) {
+  return {
+    type: 'scatter',
+    mode: 'markers',
+    x: rows.map(r => r.label),
+    y: rows.map(r => r.median),
+    offsetgroup: name,          // lines up with this series' bars
+    legendgroup: name,
+    showlegend: false,
+    marker: { symbol: 'line-ew', size: 24, line: { width: 3, color: '#111827' } },
+    customdata: rows.map(r => [r.min, r.p25, r.p75, r.max]),
+    hovertemplate:
+      `<b>${name}</b><br>` +
+      'Median: %{y}<br>' +
+      'Middle 50%: %{customdata[1]} to %{customdata[2]}<br>' +
+      'Range: %{customdata[0]} to %{customdata[3]}' +
+      '<extra></extra>'
+  };
+}
 ```
 ::
 
-::ContentH2
-Handling Negative Values
-::
-
-::Paragraph
-Positive and negative segments are handled independently. Negative segments are reversed and stacked downward, while positive segments stack upward. Null values are preserved for empty segments
-::
-
-::Indent
-- Detect negative values
-- Reverse order for stacking
-- Preserve nulls for empty segments
+::CodeDescription
+The median trace also owns the tooltip. `customdata` passes in the other percentiles, and the band traces skip hover entirely, so each bar shows one tooltip instead of five.
 ::
 
 ::ContentH2
-Drawing the Median as a Horizontal Line
-::
-
-::Paragraph
-Instead of stretching a bar segment for the median, we compute its cumulative stack height and draw a horizontal line using Plotly shapes:
+Putting it together
 ::
 
 ::CodeBlock
 ```ts
-shapes.push({
-  type: 'line',
-  xref: 'paper',
-  x0: left,
-  x1: right,
-  yref: 'y',
-  y0: medianPosition,
-  y1: medianPosition
-});
+const data = series.flatMap(s => [...bandTraces(s), medianTrace(s)]);
+
+const layout = {
+  barmode: 'group',
+  scattermode: 'group',
+  hovermode: 'x',
+  bargap: 0.35,
+  bargroupgap: 0.12,
+  yaxis: { title: { text: 'Hours to resolve' }, zeroline: true }
+};
+
+Plotly.newPlot('chart', data, layout, { displayModeBar: false });
 ```
 ::
 
+::CodeDescription
+In Vue, pass `data` and `layout` to whichever Plotly wrapper you use, or call `Plotly.newPlot` in `onMounted`.
+::
+
 ::ContentH2
-Creating Each Trace
+Negative values come for free
 ::
 
 ::Paragraph
-All stacks for `myData` and comparison data are flattened into single arrays. Repeated X-axis labels control bar placement. The `barmode` is set to `'group'` and widths are tuned to simulate grouping. Median lines remain aligned even when groups vary in size
+Because every band has an explicit start and height, negative values need no special handling. A band from −12 to −6 is simply `base: -12` with a height of `6`. The same code, given data that crosses zero, draws this:
 ::
+
+![The same chart with data that crosses zero. Bands float above and below the zero line, and one bar sits entirely below it.](/plotly-floating-bars-negative.png){.rounded-xl .border .border-gray-200 .mb-8}
 
 ::ContentH2
-Why This Matters
-::
-
-::Paragraph
-This problem isn’t about Plotly alone — it’s about engineering judgment. Implementing these charts demonstrates:
+Lessons learned
 ::
 
 ::Indent
-- Data modeling under constraints
-- Deep understanding of rendering mechanics
-- Separation of visual intent from library abstractions
-- Defensive handling of edge cases
-- Maintaining correctness over “happy path” visuals
-::
-
-::ContentH2
-Lessons Learned
-::
-
-::Indent
-- Charting libraries are declarative, but rendering is procedural
-- Normalize your stack shape early for consistency
-- Invisible segments are often the cleanest way to control layout
-- Use shapes when visual encoding should differ from data encoding
-- Treat visualization code like business logic; test edge cases rigorously
+- **Check the trace reference before reaching for a workaround.** The common approach to floating bars is a transparent spacer segment, which needs special cases as soon as values go negative. `base` does the same job without them.
+- **Shape the data before it reaches the chart.** The chart code only maps summarized rows to traces.
+- **Use the right primitive for each mark.** Bars for ranges, a marker for the median.
+- **Let one trace own the tooltip.** Skipping hover on decorative traces keeps the interaction clean.
 ::
 
 ::ContentH2
@@ -181,490 +201,9 @@ Conclusion
 ::
 
 ::Paragraph
-Advanced visualizations are rarely about “finding the right library option.” They’re about reshaping data to fit a rendering model while preserving semantic meaning. That’s the difference between making a chart work and making it correct. If you’re building complex data products, this kind of problem-solving comes up more often than you might expect — and it’s exactly where senior front-end engineers add the most value
+When a charting library doesn't have the chart you need, it often has the pieces. Here, about 50 lines of trace-building code produce a chart Plotly has no single trace for, and the code stays simple enough to change when the design does.
 ::
 
-::ContentH2
-Full Component
-::
-
-::CodeBlock
-```vue
-<script setup lang="ts">
-import { computed, onMounted, toRefs, watch, ref, type PropType } from 'vue';
-import { useI18n } from 'vue-i18n';
-import { addLineBreaks } from '@/components/Plots/barPlotUtils.ts';
-import { colors } from '@/components/Plots/plotly_utilities.ts';
-
-import VuePlotly from '@/components/vue-plotly/VuePlotly.vue';
-
-interface PlotDatum {
-  myData: boolean;
-  metricTypeId: number;
-  localizerKeyForXAxis: string;
-  localizedValueForXAxis: string;
-  minimumValue: number;
-  twentyFifthPercentile: number;
-  median: number;
-  seventyFifthPercentile: number;
-  maximumValue: number;
-  precision: number;
-  numberOfObservations: number;
-  lowData: boolean;
-  order: number;
-}
-
-type ChartValueType = 'minimumValue' | 'twentyFifthPercentile' | 'median' | 'seventyFifthPercentile' | 'maximumValue';
-
-interface ChartValue {
-  value: number | null;
-  color?: string;
-  type?: ChartValueType;
-  rawMedianValue?: number | null;
-  numberOfObservations?: number;
-  lowData?: boolean;
-}
-
-type ChartDatum = {
-  minimumValue: number;
-  twentyFifthPercentile: number;
-  median: number;
-  seventyFifthPercentile: number;
-  maximumValue: number;
-  numberOfObservations: number;
-  lowData?: boolean;
-};
-
-const props = defineProps({
-  plotData: Array as PropType<PlotDatum[]>,
-  labelKey: String as PropType<keyof PlotDatum>,
-  isLightMode: {
-    type: Boolean,
-    default: false
-  }
-});
-
-const { plotData, labelKey, isLightMode } = toRefs(props);
-const t = useI18n().t;
-const layout = ref();
-const data = ref();
-
-// gets unique labels for use on X axis
-const uniqueSetOfXAxisLabels = computed(() =>
-  new Set(plotData.value.map(obj => t(String(obj[labelKey.value]).toLowerCase())))
-);
-
-// formats X axis labels and creates an array of 6 to match bar stack structure
-const xAxisLabels = computed(() =>
-  Array.from(uniqueSetOfXAxisLabels.value).flatMap(label =>
-    Array(6).fill(addLineBreaks(label))
-  )
-);
-
-// creates array of myData and comparison data to separate
-const chartData = computed(() => [
-  plotData.value.filter(obj => obj.myData),
-  plotData.value.filter(obj => !obj.myData)
-]);
-
-// creates chart readable data structure for myData
-const myData = computed(() =>
-  chartData.value[0].flatMap(obj => getValues(obj, colors.blue))
-);
-
-const externalData = computed(() =>
-  chartData.value[1].flatMap(obj => getValues(obj, colors.orange))
-);
-
-function getIsEmpty(values: ChartValue[]) {
-  return values.filter(obj => obj.value !== null).length === 0;
-}
-
-function getNegativeValues(data: ChartValue[]): ChartValue[] {
-  return data.filter(obj => obj.value !== null && obj.value < 0);
-}
-
-function getText(dataArray: ChartValue[]): string[] {
-  return dataArray
-    .filter(obj => obj.type === 'median')
-    .flatMap(obj => {
-      if (obj.rawMedianValue == null) {
-        return Array(6).fill('');
-      } else {
-        return Array(6).fill(
-          `${t('type_option_median')}=${obj.rawMedianValue} <br>N=${obj.numberOfObservations} ${obj.lowData ? `(${t('low_data_text')})` : ''}`
-        );
-      }
-    });
-}
-
-function getValues(data: ChartDatum, color: string[]) {
-  const temp: ChartValue[] = [];
-
-  // helper to safely subtract two numbers, returns null if either is null
-  const safeSubtract = (a: number | null | undefined, b: number | null | undefined) =>
-    a != null && b != null ? a - b : null;
-
-  const values: ChartValue[] = [
-    { value: data.minimumValue ?? null, type: 'minimumValue' },
-    { value: data.twentyFifthPercentile ?? null, type: 'twentyFifthPercentile' },
-    { value: data.median ?? null, type: 'median', numberOfObservations: data.numberOfObservations },
-    { value: data.seventyFifthPercentile ?? null, type: 'seventyFifthPercentile' },
-    { value: data.maximumValue ?? null, type: 'maximumValue' }
-  ];
-
-  const isEmpty = getIsEmpty(values);
-  const negativeValues = getNegativeValues(values);
-
-  const lower75th: ChartValue = {
-    value: safeSubtract(data.twentyFifthPercentile, data.minimumValue),
-    color: color[0],
-    type: 'minimumValue'
-  };
-
-  const lower25th: ChartValue = {
-    value: safeSubtract(data.median, data.twentyFifthPercentile),
-    color: color[1],
-    type: 'twentyFifthPercentile'
-  };
-
-  const medianLine: ChartValue = {
-    value: isEmpty || data.median == null ? null : 0, // keep null if no data
-    rawMedianValue: data.median,
-    type: 'median',
-    numberOfObservations: data.numberOfObservations,
-    lowData: data.lowData
-  };
-
-  const negativeMedianLine: ChartValue = { ...medianLine, value: medianLine.value != null ? -medianLine.value : null };
-
-  const upper25th: ChartValue = {
-    value: safeSubtract(data.seventyFifthPercentile, data.median),
-    color: color[1],
-    type: 'seventyFifthPercentile'
-  };
-
-  const upper75th: ChartValue = {
-    value: safeSubtract(data.maximumValue, data.seventyFifthPercentile),
-    color: color[0],
-    type: 'maximumValue'
-  };
-
-  // set values assuming positive
-  temp[0] = { value: data.minimumValue ?? null, color: 'transparent' };
-  temp[1] = lower75th;
-  temp[2] = lower25th;
-  temp[3] = medianLine;
-  temp[4] = upper25th;
-  temp[5] = upper75th;
-
-  // handle negative values if any (keep nulls intact)
-  if (negativeValues.length) {
-    const reversedNegativeValues = negativeValues.toReversed();
-
-    if (negativeValues.length === 1) {
-      temp[0] = { value: reversedNegativeValues[0].value, color: color[0] };
-      temp[1] = { value: data.twentyFifthPercentile ?? null, color: color[0] };
-    }
-
-    if (negativeValues.length === 2) {
-      temp[0] = { value: reversedNegativeValues[0].value, color: color[1] };
-      temp[1] = {
-        value: safeSubtract(reversedNegativeValues[1].value, reversedNegativeValues[0].value),
-        color: color[0]
-      };
-      temp[2] = { value: data.median ?? null, color: color[1] };
-    }
-
-    if (negativeValues.length === 3) {
-      temp[0] = { value: reversedNegativeValues[0].value, color: color[1] };
-      temp[1] = negativeMedianLine;
-      temp[2] = {
-        value: safeSubtract(reversedNegativeValues[1].value, reversedNegativeValues[0].value),
-        color: color[1]
-      };
-      temp[3] = {
-        value: safeSubtract(reversedNegativeValues[2].value, reversedNegativeValues[1].value),
-        color: color[0]
-      };
-    }
-
-    if (negativeValues.length === 4) {
-      temp[0] = { value: reversedNegativeValues[0].value, color: color[0] };
-      temp[1] = {
-        value: safeSubtract(reversedNegativeValues[1].value, reversedNegativeValues[0].value),
-        color: color[1]
-      };
-      temp[2] = negativeMedianLine;
-      temp[3] = {
-        value: safeSubtract(reversedNegativeValues[2].value, reversedNegativeValues[1].value),
-        color: color[1]
-      };
-      temp[4] = {
-        value: safeSubtract(reversedNegativeValues[3].value, reversedNegativeValues[2].value),
-        color: color[0]
-      };
-    }
-
-    if (negativeValues.length === 5) {
-      temp[0] = { value: data.maximumValue ?? null, color: 'transparent' };
-      temp[1] = {
-        value: safeSubtract(reversedNegativeValues[1].value, reversedNegativeValues[0].value),
-        color: color[0]
-      };
-      temp[2] = {
-        value: safeSubtract(reversedNegativeValues[2].value, reversedNegativeValues[1].value),
-        color: color[1]
-      };
-      temp[3] = negativeMedianLine;
-      temp[4] = {
-        value: safeSubtract(reversedNegativeValues[3].value, reversedNegativeValues[2].value),
-        color: color[1]
-      };
-      temp[5] = {
-        value: safeSubtract(reversedNegativeValues[4].value, reversedNegativeValues[3].value),
-        color: color[0]
-      };
-    }
-  }
-
-  return temp;
-}
-
-
-// all stacks for myData
-function getTrace() {
-  return {
-    x: xAxisLabels.value,
-    y: myData.value.map(obj => obj.value),
-    marker: { color: myData.value.map(obj => obj.color) },
-    type: 'bar',
-    width: 0.15,
-    textposition: 'none',
-    hoverinfo: 'text',
-    text: getText(myData.value),
-  };
-}
-
-// all stacks for comparison data
-function getTrace1() {
-  return {
-    x: xAxisLabels.value,
-    y: externalData.value.map(obj => obj.value),
-    marker: { color: externalData.value.map(obj => obj.color) },
-    type: 'bar',
-    width: 0.15,
-    textposition: 'none',
-    hoverinfo: 'text',
-    text: getText(externalData.value),
-  };
-}
-
-function getLayout() {
-  return {
-    hovermode: 'x unified',
-    hoverinfo: 'none',
-    height: 300,
-    dragmode: 'pan',
-    barmode: 'group',
-    paper_bgcolor: isLightMode.value ? '' : '#222429',
-    plot_bgcolor: isLightMode.value ? '' : '#222429',
-    showlegend: false,
-    bargap: 0.5,
-    margin: { r: 0, l: 0, t: 0, b: 0 },
-    font: { color: isLightMode.value ? '#494A58' : 'white', size: 13 },
-    xaxis: {
-      fixedrange: true,
-      automargin: true,
-      autotickangles: [0, -90],
-      tickfont: { size: 12, color: '#AFB4C0' },
-      ticklabelstandoff: 4,
-      linecolor: isLightMode.value ? '#CCD1DE' : '#494A58',
-      linewidth: 1
-    },
-    yaxis: {
-      fixedrange: true,
-      showgrid: false,
-      showline: true,
-      separatethousands: true,
-      tickfont: { size: 12, color: '#AFB4C0' },
-      ticklabelstandoff: 4,
-      linecolor: isLightMode.value ? '#CCD1DE' : '#494A58',
-      linewidth: 1,
-      zerolinecolor: isLightMode.value ? '#CCD1DE' : '#494A58',
-    },
-    shapes: getMedianShapes()
-  };
-}
-
-function computeMedianYPosition(stack: ChartValue[]): number | null {
-  for (let i = 0; i < stack.length; i++) {
-    const segment = stack[i];
-
-    if (segment.type === 'median') {
-      const medianVal = segment.rawMedianValue;
-
-      // Skip drawing if the median value is null or undefined
-      if (medianVal === null || medianVal === undefined) {
-        return null;
-      }
-
-      // Median is exactly 0 → baseline
-      if (medianVal === 0) {
-        return 0;
-      }
-
-      // Positive median → accumulate previous positive segments
-      if (medianVal > 0) {
-        let positiveHeight = 0;
-        for (let j = 0; j < i; j++) {
-          const val = stack[j].value || 0;
-          if (val > 0) {
-            positiveHeight += val;
-          }
-        }
-        return positiveHeight;
-      }
-
-      // Negative median → accumulate previous negative segments
-      if (medianVal < 0) {
-        let negativeHeight = 0;
-        for (let j = 0; j < i; j++) {
-          const val = stack[j].value || 0;
-          if (val < 0) {
-            negativeHeight += val;
-          }
-        }
-        return negativeHeight;
-      }
-    }
-  }
-
-  // If no median is found or none is valid
-  return null;
-}
-
-// renders a line for median value so that the height is fixed
-function getMedianShapes() {
-  const shapes = [];
-  const segmentsPerBar = 6;
-
-  const groupedData = [];
-  if (myData.value.length) groupedData.push({ data: myData.value, traceIndex: 0 });
-  if (externalData.value.length) groupedData.push({ data: externalData.value, traceIndex: 1 });
-
-  const numTraces = groupedData.length;
-  const totalGroups = (groupedData[0]?.data.length || 0) / segmentsPerBar;
-
-  const bargap = 0.5; // same as layout.bargap
-
-  // Width of each stack (accounting for bargap)
-  const groupPaperWidth = (1 - bargap) / totalGroups;
-  const barPaperWidth = groupPaperWidth / numTraces;
-  const isGrouped = externalData.value.length > 0
-  const lineWidthFrac = barPaperWidth * (isGrouped ? 0.6 : 0.3);
-
-  for (let groupIndex = 0; groupIndex < totalGroups; groupIndex++) {
-    groupedData.forEach(({ data, traceIndex }) => {
-      const stackIndex = groupIndex * segmentsPerBar;
-      const stack = data.slice(stackIndex, stackIndex + segmentsPerBar);
-      if (stack.length < 6) return;
-
-      // Compute group's left edge in paper space
-      const groupStart = groupIndex * (1 / totalGroups) + (bargap / 2 / totalGroups);
-
-      // Compute bar's center within the group
-      const barStart = groupStart + traceIndex * barPaperWidth;
-      const center = barStart + barPaperWidth / 2;
-
-      const medianPosition = computeMedianYPosition(stack);
-
-      shapes.push({
-        type: 'line',
-        xref: 'paper',
-        x0: center - lineWidthFrac / 2,
-        x1: center + lineWidthFrac / 2,
-        yref: 'y',
-        y0: medianPosition,
-        y1: medianPosition,
-        line: {
-          color: isLightMode.value ? '#494A58' : 'white',
-          width: medianPosition != null ? 3 : 0 // sets the height of the median line
-        }
-      });
-    });
-  }
-
-  return shapes;
-}
-
-const config = { displayModeBar: false, responsive: true };
-
-onMounted(() => {
-  layout.value = getLayout();
-  data.value = [getTrace(), getTrace1()]
-});
-
-watch(() => props, () => {
-    // sets layout again if titles changes
-    layout.value = getLayout();
-    data.value = [getTrace(), getTrace1()]
-  },
-  { deep: true } // Ensure deep watch for nested data changes
-);
-
-</script>
-
-<template>
-  <vue-plotly id="graph" :layout="layout" :data="data" :config="config" />
-</template>
-
-<style lang="scss">
-#graph .hoverlayer {
-  line:first-child {
-    stroke: transparent !important;
-  }
-
-  line:nth-child(2) {
-    stroke-width: 1px !important;
-  }
-}
-</style>
-
-<!--
-The goal of this code is to create a floating, grouped, stacked bar chart using Plotly.js.
-A stacked bar chart allows us to display multiple segments within a single bar for each category (x-axis label).
-
-Each "trace" in represents all stacks of a myData or comparison data. By having multiple traces, we can render grouped stacks.
-
-To create all stacks in a trace the x labels are repeated to make the relationship to data and tell Plotly which column the data should be placed in
-
-example positive values only trace of chart with 4 columns (negative values will shift the box type based on how many boxes have negative values):
-
-labels & colors are repeated 6 times to form a single stack within the trace
-6 y values represent heights of individual boxes in the stack.
-
-  "name": "My Patients",
-  "x": [
-    "Pre-op","Pre-op","Pre-op","Pre-op","Pre-op","Pre-op",
-    "30 Days","30 Days","30 Days","30 Days","30 Days","30 Days",
-    "60 Days","60 Days","60 Days","60 Days","60 Days","60 Days",
-    "90 Days","90 Days","90 Days","90 Days","90 Days","90 Days"
-  ],
-  "y": [
-    3562 (transparent stack distance from 0),354 (height of bottom stack),113 (height of next to bottom stack),85.83 (height of middle median line),182 (height of next to top stack),208 (height of top stack),
-    3149,360,438,85.83,232,695,
-    3123,517,405,85.83,275,724,
-    3022,711,314,85.83,371,626
-  ],
-  "marker": {
-    "color": [
-      "transparent","rgba(13, 197, 255, 0.5)" (dark blue), "rgba(13, 197, 255, 1)" (light blue),"white","rgba(13, 197, 255, 1)" (light blue),"rgba(13, 197, 255, 0.5)" (dark blue),
-      "transparent","rgba(13, 197, 255, 0.5)","rgba(13, 197, 255, 1)","white","rgba(13, 197, 255, 1)","rgba(13, 197, 255, 0.5)",
-      "transparent","rgba(13, 197, 255, 0.5)","rgba(13, 197, 255, 1)","white","rgba(13, 197, 255, 1)","rgba(13, 197, 255, 0.5)",
-      "transparent","rgba(13, 197, 255, 0.5)","rgba(13, 197, 255, 1)","white","rgba(13, 197, 255, 1)","rgba(13, 197, 255, 0.5)"
-    ]
-  }
--->
-```
+::Paragraph
+Let me know if you found this useful. Feel free to reach out to me with any questions on :LinkedinLink.
 ::
