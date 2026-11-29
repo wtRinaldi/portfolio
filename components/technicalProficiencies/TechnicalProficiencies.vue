@@ -1,167 +1,120 @@
 <template>
-    <section>
-      <div class="flex flex-col">
-        <h2 class="text-3xl font-bold text-center text-gray-800 mb-10">Technical Proficiencies</h2>
-        <TransitionGroup
-          name="fade"
-          tag="div"
-          class="grid grid-cols-[repeat(auto-fit,_minmax(300px,_300px))] gap-4 place-content-center"
+  <section class="px-4 sm:px-6" aria-labelledby="focus-heading">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="focus-heading" class="text-3xl font-bold text-center text-gray-800 mb-3">What I bring</h2>
+      <p class="text-center text-gray-600 max-w-2xl mx-auto mb-10">
+        The areas I'm strongest in, and the tools I use to deliver them.
+      </p>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article
+          v-for="area in areas"
+          :key="area.title"
+          class="flex flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
         >
-          <CommonCard
-            v-for="(proficiency, index) in proficiencies"
-            :key="proficiency.name"
-            v-show="expanded || index < 4"
-            :aria-hidden="!expanded && index >= 4"
-            class="relative max-w-[300px] h-[300px] p-3 transition-all duration-300 ease-in-out"
-          >
-            <div class="flex flex-col">
-              <NuxtImg
-                :src="proficiency.icon"
-                style="height: 75px; aspect-ratio: 1/1;"
-                width="75"
-                class="mt-3 mb-3 self-center w-auto"
-                :alt="`${proficiency.name} logo`"
+          <h3 class="text-xl font-bold text-gray-900 mb-2">{{ area.title }}</h3>
+          <p class="m-0 text-gray-700 leading-relaxed">
+            {{ area.proof }}
+            <NuxtLink
+              v-if="area.link"
+              :to="area.link.to"
+              class="font-semibold text-blue-600 hover:text-blue-800 whitespace-nowrap"
+            >
+              {{ area.link.label }} &rarr;
+            </NuxtLink>
+          </p>
+
+          <ul class="tags mt-5 flex flex-wrap gap-2 p-0" :aria-label="`${area.title} tools`">
+            <li
+              v-for="tag in area.tags"
+              :key="tag.name"
+              class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-sm font-medium text-gray-800"
+            >
+              <img
+                v-if="tag.icon"
+                :src="tag.icon"
+                alt=""
+                width="16"
+                height="16"
                 loading="lazy"
-              />
-              <h3 class="uppercase font-bold mb-2 text-center">{{ proficiency.name }}</h3>
-            </div>
-            <div class="px-3 text-start font-light">
-              <p>{{ proficiency.summary }}</p>
-            </div>
-            <span class="absolute bottom-0 right-0 text-sm mr-3 mb-1 opacity-70 font-semibold">
-              {{ proficiency.experience }} yrs
-              <Icon name="material-symbols:work-history-outline" class="text-xl mb-1 ml-1" />
-            </span>
-          </CommonCard>
-        </TransitionGroup>
-  
-        <button
-          @click="toggleExpanded"
-          class="mt-6 self-center text-blue-600 underline hover:text-blue-800 transition duration-150 text-xl"
-        >
-          {{ expanded ? 'See Less' : 'See More' }}
-        </button>
+                class="h-4 w-4 object-contain"
+              >
+              {{ tag.name }}
+            </li>
+          </ul>
+        </article>
       </div>
-    </section>
-  </template>
-  
-  <script setup>
-  import { ref } from 'vue'
-  
-  const expanded = ref(false)
-  const toggleExpanded = () => {
-    expanded.value = !expanded.value
+
+      <p class="mt-8 text-center text-gray-600">
+        Also shipped production work in
+        <template v-for="(tag, i) in alsoShipped" :key="tag.name">
+          <span class="inline-flex items-center gap-1 font-semibold text-gray-900 align-middle">
+            <img :src="tag.icon" alt="" width="16" height="16" loading="lazy" class="h-4 w-4 object-contain">{{ tag.name }}</span>{{ i < alsoShipped.length - 2 ? ', ' : i === alsoShipped.length - 2 ? ', and ' : '.' }}
+        </template>
+      </p>
+    </div>
+  </section>
+</template>
+
+<script setup>
+const areas = [
+  {
+    title: 'Data visualization & dense UI',
+    proof: 'Radiation monitoring, surgical outcome analytics, and financial dashboards — including floating, grouped, stacked bar charts that Plotly doesn\'t support out of the box.',
+    link: { to: '/blog/plotly-bar-chart', label: 'See how' },
+    tags: [
+      { name: 'Plotly.js', icon: '/plotly.svg' },
+      { name: 'Chart.js' },
+      { name: 'SVG' },
+      { name: 'Complex data tables' },
+      { name: 'TypeScript', icon: '/typescript.svg' }
+    ]
+  },
+  {
+    title: 'Vue ecosystem',
+    proof: 'My primary stack for 6+ years, from Vue 2 and Vuex through Vue 3, Pinia, and Nuxt.',
+    tags: [
+      { name: 'Vue 3', icon: '/vue.svg' },
+      { name: 'Nuxt', icon: '/nuxt.svg' },
+      { name: 'Pinia', icon: '/pinia.svg' },
+      { name: 'TanStack Query' },
+      { name: 'Vuex', icon: '/vuex.svg' },
+      { name: 'JavaScript', icon: '/javascript.svg' }
+    ]
+  },
+  {
+    title: 'Performance & quality',
+    proof: 'Led the SEO & page speed squad at Sittercity, improving Core Web Vitals. This site scores 99 on Lighthouse.',
+    tags: [
+      { name: 'Core Web Vitals' },
+      { name: 'SSR' },
+      { name: 'Accessibility' },
+      { name: 'Semantic HTML', icon: '/html5.svg' }
+    ]
+  },
+  {
+    title: 'Design systems',
+    proof: 'Built and maintained shared Vue component libraries, documented in Storybook, so teams ship consistent UI faster.',
+    tags: [
+      { name: 'Storybook', icon: '/storybook.svg' },
+      { name: 'Tailwind', icon: '/tailwind.svg' },
+      { name: 'CSS', icon: '/css3.svg' },
+      { name: 'Vuetify', icon: '/vuetify.svg' },
+      { name: 'Quasar', icon: '/quasar.svg' }
+    ]
   }
-  
-  const proficiencies = [
-    {
-      name: 'JavaScript',
-      icon: '/javascript.svg',
-      experience: '9',
-      summary: 'Applied advanced knowledge of JavaScript to build responsive, user-centric interfaces, utilizing modern ES6+.'
-    },
-    {
-      name: 'TypeScript',
-      icon: '/typescript.svg',
-      experience: '2',
-      summary: 'Used TypeScript to write robust, type-safe code for frontend applications in both Vue & React applications.'
-    },
-    {
-      name: 'Vue',
-      icon: '/vue.svg',
-      experience: '6',
-      summary: 'Developed complex, high-performance apps with Vue, creating reusable components and clean, maintainable code.'
-    },
-    {
-      name: 'Vuex',
-      icon: '/vuex.svg',
-      experience: '5',
-      summary: 'Used Vuex for structured state management in medium to large Vue apps, with modular stores and clear data flow.'
-    },
-    {
-      name: 'Pinia',
-      icon: '/pinia.svg',
-      experience: '1',
-      summary: 'Leveraged Pinia for intuitive, lightweight state management in modern Vue projects.'
-    },
-    {
-      name: 'Nuxt',
-      icon: '/nuxt.svg',
-      experience: '1',
-      summary: 'Used Nuxt SSR to improve SEO and initial render speed on client facing projects.'
-    },
-    {
-      name: 'Storybook UI',
-      icon: '/storybook.svg',
-      experience: '4',
-      summary: 'Developed and maintained a library of reusable components with Storybook to streamline design and development workflows.'
-    },
-    {
-      name: 'Quasar',
-      icon: '/quasar.svg',
-      experience: '1',
-      summary: 'Developed full-featured apps using Quasar, combining Vue.js and Quasar\'s rich set of UI components to streamline development.'
-    },
-    {
-      name: 'Vuetify',
-      icon: '/vuetify.svg',
-      experience: '3',
-      summary: 'Experience with Vuetify to build elegant, responsive web applications, leveraging its extensive UI components for a smooth user experience.'
-    },
-    {
-      name: 'Tailwind',
-      icon: '/tailwind.svg',
-      experience: '4',
-      summary: 'Go-to choice for styling — efficient, scalable, and perfect for rapid UI development.'
-    },
-    {
-      name: 'React',
-      icon: '/react.svg',
-      experience: '1.5',
-      summary: 'Experience building interactive interfaces with functional components, props, and hooks.'
-    },
-    {
-      name: 'Redux',
-      icon: '/redux.svg',
-      experience: '1.5',
-      summary: 'Used to manage global state in React application. Similar pattern to Vue state management.'
-    },
-    {
-      name: 'Angular',
-      icon: '/angular.svg',
-      experience: '1.5',
-      summary: 'Used Angular in a professional setting (Vanguard) to build and maintain enterprise-scale features with strong typing and structured architecture.'
-    },
-    {
-      name: 'HTML',
-      icon: '/html5.svg',
-      experience: '9',
-      summary: 'Strong experience with semantic HTML5, improving accessibility and SEO for modern web applications.'
-    },
-    {
-      name: 'CSS',
-      icon: '/css3.svg',
-      experience: '9',
-      summary: 'Deep experience building responsive, pixel-perfect layouts with advanced selectors, animations, and Flexbox/Grid.'
-    },
-    {
-      name: 'Plotly JS',
-      icon: '/plotly.svg',
-      experience: '1',
-      summary: 'Proficient in using Plotly.js and developed a solution for floating grouped stacked bar charts to enhance data-driven web applications.'
-    }
-  ]
-  </script>
-  
-  <style scoped>
-  .fade-enter-from,
-  .fade-leave-to {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  .fade-enter-active,
-  .fade-leave-active {
-    transition: all 0.3s ease;
-  }
-  </style>
-  
+]
+
+const alsoShipped = [
+  { name: 'React', icon: '/react.svg' },
+  { name: 'Redux', icon: '/redux.svg' },
+  { name: 'Angular', icon: '/angular.svg' }
+]
+</script>
+
+<style scoped>
+/* main.css reverts list-style on ul; tags are a plain list of chips */
+.tags {
+  list-style: none;
+}
+</style>

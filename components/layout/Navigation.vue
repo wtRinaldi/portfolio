@@ -1,6 +1,6 @@
 <template>
   <header class="w-full fixed top-0 left-0 bg-white lg:hidden transition-transform ease-in-out duration-500 z-40"
-       :class="[isShowMenu ? 'translate-y-14' : '-translate-y-72']">
+       :class="[isShowMenu ? 'translate-y-14' : '-translate-y-96']">
     <nav class="mt-6 mx-12 mb-10">
       <ul class="flex flex-col gap-2 list-none">
         <li>
@@ -11,6 +11,12 @@
         </li>
         <li>
           <NuxtLink to="/blog" @click="closeMenu" class="mobile-navigation-option">Blog</NuxtLink>
+        </li>
+        <li>
+          <!-- custom render: "/#contact" would otherwise get the active pill + aria-current on the homepage -->
+          <NuxtLink to="/#contact" custom v-slot="{ href, navigate }">
+            <a :href="href" class="mobile-navigation-option" @click="closeMenu(); navigate($event)">Contact</a>
+          </NuxtLink>
         </li>
       </ul>
     </nav>
@@ -43,6 +49,11 @@
           </li>
           <li>
             <NuxtLink to="/blog" @click="closeMenu" class="desktop-navigation-option">Blog</NuxtLink>
+          </li>
+          <li>
+            <NuxtLink to="/#contact" custom v-slot="{ href, navigate }">
+              <a :href="href" class="desktop-navigation-option" @click="closeMenu(); navigate($event)">Contact</a>
+            </NuxtLink>
           </li>
         </ul>
       </div>

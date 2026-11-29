@@ -1,15 +1,16 @@
 <template>
   <NuxtLayout name="default">
-    <Hero class="mb-16"/>
+    <Hero class="mb-16 lg:mb-24"/>
+    <Endorsements class="mb-20 lg:mb-28" />
     <Suspense>
       <template #default>
-        <LazyTechnicalProficiencies class="mb-16" />
+        <LazyTechnicalProficiencies class="mb-20 lg:mb-28" />
       </template>
       <template #fallback>
         <div class="text-center text-sm text-gray-500">Loading skills...</div>
       </template>
     </Suspense>
-    <LazyEndorsements />
+    <ContactCta />
   </NuxtLayout>
 </template>
 

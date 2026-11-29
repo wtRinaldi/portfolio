@@ -1,60 +1,65 @@
 <template>
-  <section class="flex flex-col lg:flex-row items-center justify-between gap-12 py-12 px-6 lg:px-20 bg-gradient-to-br from-white via-gray-50 to-gray-100">
+  <section class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 py-12 px-4 sm:px-6 xl:px-0">
     <!-- Text Content -->
-    <div class="flex flex-col flex-[2] text-center lg:text-left animate-fadeInUp order-1 lg:order-none">
-      <h1 class="text-6xl md:text-[4.25rem] leading-[4.2rem] tracking-wide font-extrabold mb-4 md:mb-8 text-gray-900 ">
-        WILLIAM RINALDI
-      </h1>
-      <h2 class="text-2xl md:text-3xl font-semibold text-blue-600 mb-6">
-        Senior Frontend Developer
-      </h2>
-      <p class="text-gray-700 md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-        Experienced front-end developer in the fields of Financial, HR, Insurance, and Medical Software. Proficient in <span class="font-medium text-gray-900">HTML, CSS, JavaScript, Tailwind, React</span>, and <span class="font-medium text-gray-900">Vue</span>.
-        Focused on creating scalable, responsive, and performant web applications.  I'm currently seeking full-time frontend development role.
+    <div class="flex flex-col flex-[5] min-w-0 text-center lg:text-left rise-in">
+      <span class="self-center lg:self-start inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 mb-6">
+        <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+        Open to full-time roles
+      </span>
+
+      <p class="text-sm font-semibold uppercase tracking-[0.14em] text-blue-600 mb-3">
+        Senior Frontend Developer · Vue · Nuxt · TypeScript
       </p>
+
+      <h1 class="text-4xl md:text-5xl xl:text-[3.5rem] leading-[1.1] font-extrabold tracking-tight text-gray-900 mb-6">
+        I turn complex data into interfaces people can actually use.
+      </h1>
+
+      <p class="text-gray-700 md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+        For 9 years I've built dashboards, analytics tools, and data-heavy workflows in healthcare, finance, and insurance.
+      </p>
+
+      <div class="flex flex-wrap justify-center lg:justify-start gap-3 mt-8">
+        <NuxtLink
+          to="/blog/plotly-bar-chart"
+          class="inline-flex items-center rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors"
+        >
+          See my work
+        </NuxtLink>
+        <a
+          href="mailto:williamtrinaldi@gmail.com"
+          class="inline-flex items-center rounded-lg border border-gray-300 bg-white px-5 py-3 font-semibold text-gray-900 hover:border-gray-400 transition-colors"
+        >
+          Get in touch
+        </a>
+      </div>
     </div>
 
-    <!-- Hero Image -->
-    <div class="flex-[3] animate-fadeIn order-2 lg:order-none">
-      <NuxtImg
-        src="/gdp_hero.svg"
-        class="rounded-2xl w-full shadow-lg border border-gray-200"
-        alt="hero graphic"
-        loading="eager"
-        height="500"
-        fetchPriority="high"
-      />
+    <!-- Live chart -->
+    <div class="w-full flex-[6] min-w-0 rise-in rise-in--late">
+      <HeroChart />
     </div>
   </section>
 </template>
 
-
 <style scoped>
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Transform-only entrance: no opacity fade, so the headline counts for LCP on first paint. */
+@keyframes riseIn {
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.rise-in {
+  animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.animate-fadeInUp {
-  animation: fadeInUp 0.6s ease-out forwards;
+.rise-in--late {
+  animation-delay: 0.1s;
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.8s ease-out forwards;
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
 }
 </style>

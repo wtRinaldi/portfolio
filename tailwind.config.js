@@ -27,7 +27,7 @@ export default {
         ternary: {
           light: '#9DB4C0',
         },
-        background: '#fcf6f8',
+        background: '#f9fafb',
         active: '#5C6B73',
         link: '#2563EB',
         success: '',
