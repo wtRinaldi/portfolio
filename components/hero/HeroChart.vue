@@ -145,8 +145,8 @@
       </div>
     </div>
 
-    <!-- Table view for screen readers -->
-    <table class="sr-only">
+    <div class="sr-only">
+    <table>
       <caption>Monthly active users by platform, in thousands (sample data)</caption>
       <thead>
         <tr>
@@ -161,6 +161,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </figure>
 </template>
 
