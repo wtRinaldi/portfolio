@@ -16,7 +16,7 @@
       </h1>
 
       <p class="text-gray-700 md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-        For 9 years I've built dashboards, analytics tools, and data-heavy workflows in healthcare, finance, and insurance.
+        For 10 years I've built dashboards, analytics tools, and data-heavy workflows in healthcare, finance, and insurance.
       </p>
 
       <div class="flex flex-wrap justify-center lg:justify-start gap-3 mt-8">
