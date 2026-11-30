@@ -1,7 +1,7 @@
 <template>
   <NuxtPwaManifest />
   <LayoutNavigation />
-  <main>
+  <main id="main" tabindex="-1" class="outline-none">
     <NuxtPage />
   </main>
   <LayoutFooter />
