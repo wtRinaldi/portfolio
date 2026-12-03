@@ -13,6 +13,9 @@ William has built front ends for healthcare, scientific, insurance, finance, com
 
 ## Writing
 
+- [Warn Users Before They Lose Unsaved Changes in Nuxt](https://williamrinaldi.com/blog/unsaved-changes-nuxt): One composable that covers in-app links, the back button, reloads, and closing the tab, without nagging users who already saved
+- [Formatting Scientific Values in JavaScript](https://williamrinaldi.com/blog/formatting-scientific-values): Scientific notation, significant figures, and SI prefixes with Intl.NumberFormat, for dashboards that show measurements
+- [Charts That Don't Rely on Color in Chart.js](https://williamrinaldi.com/blog/charts-without-color): Point shapes, dash patterns, and direct labels make every line identifiable for colorblind users, in grayscale, and on a bad projector
 - [Floating, Grouped, Stacked Bar Charts in PlotlyJS](https://williamrinaldi.com/blog/plotly-bar-chart): Building a banded range chart Plotly has no built-in trace for, using bar base and offsetgroup
 - [Vue vs React](https://williamrinaldi.com/blog/vue-vs-react): How Vue's v-model compares to React's controlled inputs, and why the difference adds up in a large app
 - [Get more done by leveraging your team](https://williamrinaldi.com/blog/leveraging-your-team): Advice from a first engineering manager that still shapes how William works
