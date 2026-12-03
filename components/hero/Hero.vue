@@ -21,13 +21,14 @@
 
       <div class="flex flex-wrap justify-center lg:justify-start gap-3 mt-8">
         <NuxtLink
-          to="/blog/plotly-bar-chart"
+          to="/experience"
           class="inline-flex items-center rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors"
         >
-          See my work
+          See my experience
         </NuxtLink>
         <a
-          href="mailto:williamtrinaldi@gmail.com"
+          href="#contact"
+          @click="scrollToContact"
           class="inline-flex items-center rounded-lg border border-gray-300 bg-white px-5 py-3 font-semibold text-gray-900 hover:border-gray-400 transition-colors"
         >
           Get in touch
@@ -41,6 +42,18 @@
     </div>
   </section>
 </template>
+
+<script setup>
+// Smooth-scroll to the contact section (its scroll-margin-top clears the fixed header).
+// Falls back to the plain #contact jump without JS; jumps instantly for reduced-motion users.
+const scrollToContact = (event) => {
+  const target = document.getElementById('contact')
+  if (!target) return
+  event.preventDefault()
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+}
+</script>
 
 <style scoped>
 /* Transform-only entrance: no opacity fade, so the headline counts for LCP on first paint. */

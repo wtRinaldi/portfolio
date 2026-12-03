@@ -1,0 +1,200 @@
+/* ---------- Tokens ---------- */
+:root {
+  --ink: #1f2328;
+  --muted: #57606a;
+  --accent: #1d5c8f;
+  --rule: #d0d7de;
+  --font: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --base: 10pt;
+}
+
+/* ---------- Page ---------- */
+@page {
+  size: Letter;
+  margin: 0.5in 0.6in;
+}
+
+* { box-sizing: border-box; }
+
+html { background: #eef1f4; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--base);
+  line-height: 1.36;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume {
+  max-width: 8.5in;
+  margin: 0.4in auto;
+  padding: 0.55in 0.6in;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+p { margin: 0; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 10pt;
+  border-bottom: 2.5pt solid var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: 26pt;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.tagline {
+  margin-top: 4pt;
+  font-size: 11pt;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  font-size: 9pt;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Sections ---------- */
+section { margin-top: 11pt; }
+
+.summary { font-size: 10pt; }
+
+h2 {
+  margin: 0 0 6pt;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 0.75pt solid var(--rule);
+  padding-bottom: 3pt;
+  break-after: avoid;
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: 1.75in 1fr;
+  column-gap: 10pt;
+  row-gap: 2pt;
+  margin: 0;
+}
+
+.skills dt { font-weight: 500; }
+.skills dd { margin: 0; }
+
+/* ---------- Jobs ---------- */
+.job { margin-top: 8pt; }
+.job:first-of-type { margin-top: 0; }
+
+.job > header { break-after: avoid; }
+
+h3 {
+  margin: 0;
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+.role {
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.role::before {
+  content: "·";
+  margin: 0 5pt;
+  color: var(--muted);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+.meta time { font-weight: 500; }
+
+/* Dates sit on the title line on wider layouts */
+.job > header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+.job > header h3 { grid-column: 1; grid-row: 1; }
+.job > header .meta { display: contents; }
+.job > header .meta span { grid-column: 1; grid-row: 2; font-size: 9pt; color: var(--muted); font-style: italic; }
+.job > header .meta time { grid-column: 2; grid-row: 1; font-size: 9.5pt; color: var(--muted); }
+
+.highlight {
+  margin-top: 4pt;
+  padding: 4pt 8pt;
+  border-left: 2.5pt solid var(--accent);
+  background: #f2f7fb;
+}
+
+.job ul {
+  margin: 4pt 0 0;
+  padding-left: 14pt;
+}
+
+.job li {
+  margin-bottom: 1.5pt;
+  padding-left: 2pt;
+  break-inside: avoid;
+}
+
+.job li::marker { color: var(--accent); }
+
+/* ---------- Footer sections ---------- */
+.two-up {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18pt;
+  break-inside: avoid;
+}
+
+.muted { color: var(--muted); }
+
+/* ---------- Print ---------- */
+@media print {
+  html { background: none; }
+  .resume {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Small screens (if posted on the web) ---------- */
+@media screen and (max-width: 700px) {
+  .resume { margin: 0; padding: 20px; }
+  .masthead { flex-direction: column; align-items: flex-start; }
+  .contact { text-align: left; }
+  .skills { grid-template-columns: 1fr; }
+  .skills dd { margin-bottom: 4pt; }
+  .two-up { grid-template-columns: 1fr; }
+}

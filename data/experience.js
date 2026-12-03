@@ -1,6 +1,45 @@
 // Dates are 'YYYY-MM'; end: null means present. Content mirrors the current résumé.
 export const roles = [
   {
+    id: 'radiation-monitoring',
+    company: 'Global Radiation Detection Company',
+    via: 'Contract via Saragossa',
+    title: 'Front-End Software Engineer',
+    domain: 'Scientific',
+    start: '2026-07',
+    end: null,
+    summary: 'Building the data analysis front end for a radiation-monitoring platform used at nuclear sites and other safety-critical environments.',
+    highlights: [
+      'Built most of the Data Analyst module (~3,500 lines): interactive nuclide, quality-control, spectrum, and state-of-health views in Vue 3, Nuxt 4, TypeScript, and Chart.js.',
+      'Wrote a custom Chart.js error-bars plugin to show measurement confidence intervals, and added zoom, stepped time-series charts, and live graphs that show when a device disconnects.',
+      'Created the front-end test suite in Vitest.',
+      'Made charts readable without relying on color by adding point-shape series, and fixed SonarCloud accessibility issues.',
+      'Designed a global unsaved-changes guard across settings, device, and grid-configuration forms to prevent data loss.',
+      'Improved the accuracy of radiation readings with automatic scientific notation, per-device precision, and unit-conversion fixes.',
+      'Building support for a new device type, and turned a device information panel into a shared component used by 6 device types.',
+      'Upgraded Pinia from v2 to v4, patched a Node.js security vulnerability, and resolved SonarCloud code-quality issues.'
+    ],
+    stack: ['Vue 3', 'Nuxt 4', 'TypeScript', 'Chart.js', 'Vitest']
+  },
+  {
+    id: 'taylormade',
+    company: 'TaylorMade Golf',
+    via: 'Contract via Eliassen Group',
+    title: 'Senior Front-End Developer',
+    domain: 'E-commerce',
+    start: '2026-03',
+    end: '2026-07',
+    summary: 'Built an AI chat and AI Fitting experience inside a Salesforce Commerce Cloud storefront.',
+    highlights: [
+      'Developed a Vue.js AI chat (CHIP) and AI Fitting experience inside a Salesforce Commerce Cloud (SFRA) storefront.',
+      'Applied WAI-ARIA patterns to dialogs, tabs, buttons, and chat logs, improving screen-reader use and keyboard navigation.',
+      'Engineered chat behaviors (focus management, live regions, session persistence) so real-time AI responses never disrupted the user\'s place.',
+      'Built reusable, accessible components and managed complex UI state for multi-mode, tabbed chat sessions.',
+      'Worked with back-end and SFCC configuration teams to integrate chat features into the SFRA cartridge architecture.'
+    ],
+    stack: ['Vue', 'Salesforce Commerce Cloud', 'WAI-ARIA', 'Accessibility']
+  },
+  {
     id: 'zimmer-biomet',
     company: 'Zimmer Biomet',
     via: 'Contract via Pinnacle Partners',
@@ -8,7 +47,7 @@ export const roles = [
     location: 'Warsaw, IN',
     domain: 'Healthcare',
     start: '2024-08',
-    end: null,
+    end: '2026-02',
     summary: 'Front-end architect on award-winning clinical analytics and a greenfield internal publishing platform.',
     award: {
       title: '2025 GOLD Digital Health Award',

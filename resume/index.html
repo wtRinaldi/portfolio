@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>William Rinaldi - Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+<main class="resume">
+
+  <header class="masthead">
+    <div>
+      <h1>William Rinaldi</h1>
+      <p class="tagline">Senior Front-End Engineer · Vue / UI Architecture</p>
+    </div>
+    <ul class="contact">
+      <li><a href="mailto:williamtrinaldi@gmail.com">williamtrinaldi@gmail.com</a></li>
+      <li>(484) 948-8583 · Hayden, ID</li>
+      <li><a href="https://www.linkedin.com/in/wtrinaldi/">linkedin.com/in/wtrinaldi</a></li>
+      <li><a href="https://williamrinaldi.com/">williamrinaldi.com</a></li>
+    </ul>
+  </header>
+
+  <section>
+    <p class="summary">
+      Senior front-end engineer with 10 years building Vue, Nuxt, React, and TypeScript applications for medical,
+      scientific, insurance, compliance, and financial platforms. Specializes in data-heavy interfaces: interactive
+      charts, large data tables, and accessible, reusable component systems. Has set up front-end testing on multiple
+      teams, including Zimmer Biomet's first test suite and a Vitest suite for a radiation-monitoring platform.
+    </p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages &amp; frameworks</dt><dd>TypeScript, JavaScript (ES6+), Vue 3 / Vue 2, Nuxt 4, React, HTML5, CSS3</dd>
+      <dt>UI &amp; styling</dt><dd>Tailwind CSS, shadcn-vue / Reka UI, Vuetify, MUI, Quasar, Storybook</dd>
+      <dt>State &amp; data</dt><dd>Pinia, Vuex, Redux, TanStack Query, TanStack Table, REST, GraphQL</dd>
+      <dt>Data visualization</dt><dd>Chart.js (including custom plugins), Plotly</dd>
+      <dt>Testing &amp; quality</dt><dd>Vitest, Jest, Jasmine, Cucumber (BDD), SonarCloud</dd>
+      <dt>Accessibility</dt><dd>WAI-ARIA, keyboard navigation, screen-reader support, charts that don't rely on color</dd>
+      <dt>Architecture</dt><dd>Single-page applications, micro front-ends, Salesforce Commerce Cloud (SFRA)</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <article class="job">
+      <header>
+        <h3>Global Radiation Detection Company <span class="role">Front End Software Engineer</span></h3>
+        <p class="meta"><span>Contract via Saragossa</span><time>Jul 2026 – Present</time></p>
+      </header>
+      <ul>
+        <li>Built most of the Data Analyst module (~3,500 lines) for a radiation-monitoring platform used at nuclear sites and other safety-critical environments: interactive nuclide, quality-control, spectrum, and state-of-health views in Vue 3, Nuxt 4, TypeScript, and Chart.js</li>
+        <li>Wrote a custom Chart.js error-bars plugin to show measurement confidence intervals, and added zoom, stepped time-series charts, and live graphs that show when a device disconnects</li>
+        <li>Created the front-end test suite in Vitest</li>
+        <li>Made charts readable without relying on color by adding point-shape series, and fixed SonarCloud accessibility issues</li>
+        <li>Designed a global unsaved-changes guard across settings, device, and grid-configuration forms to prevent data loss</li>
+        <li>Improved the accuracy of radiation readings with automatic scientific notation, per-device precision, and unit-conversion fixes</li>
+        <li>Building support for a new device type, and turned a device information panel into a shared component used by 6 device types</li>
+        <li>Upgraded Pinia from v2 to v4, patched a Node.js security vulnerability, and resolved SonarCloud code-quality issues</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>TaylorMade Golf <span class="role">Senior Front End Developer</span></h3>
+        <p class="meta"><span>Contract via Eliassen Group</span><time>Mar 2026 – Jul 2026</time></p>
+      </header>
+      <ul>
+        <li>Developed a Vue.js AI chat (CHIP) and AI Fitting experience inside a Salesforce Commerce Cloud (SFRA) storefront</li>
+        <li>Applied WAI-ARIA patterns to dialogs, tabs, buttons, and chat logs, improving screen-reader use and keyboard navigation</li>
+        <li>Engineered chat behaviors (focus management, live regions, session persistence) so real-time AI responses never disrupted the user's place</li>
+        <li>Built reusable, accessible components and managed complex UI state for multi-mode, tabbed chat sessions</li>
+        <li>Worked with backend and SFCC configuration teams to integrate chat features into the SFRA cartridge architecture</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Zimmer Biomet <span class="role">Senior Front End Developer</span></h3>
+        <p class="meta"><span>Contract via Pinnacle Partners</span><time>Aug 2024 – Feb 2026</time></p>
+      </header>
+      <p class="highlight">Key front-end contributor to <strong>ZBEdge® Analytics</strong>, a clinical decision-support platform that won Zimmer Biomet's first-ever GOLD Digital Health Award (2025).</p>
+      <ul>
+        <li>Built a high-performance UI for complex surgical datasets with Vue 3, Pinia, TypeScript, and Plotly</li>
+        <li>Architected dynamic data tables that help clinicians analyze large post-operative datasets</li>
+        <li>Built Zimmer Biomet's first front-end test suite and QA pipeline</li>
+        <li>Engineered a workaround for Plotly's limitations to deliver grouped floating bar charts for clinical insights</li>
+        <li>Designed reusable, context-aware modals that surface relevant data across the application</li>
+        <li>Led development of a greenfield platform for creating, translating, and distributing EPUB physician-education materials, recognized internally as a bar-raising tool</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Semsee <span class="role">Front End Developer II</span></h3>
+        <p class="meta"><span></span><time>Dec 2022 – Feb 2024</time></p>
+      </header>
+      <ul>
+        <li>Scaled a React commercial-insurance quoting platform, redesigning core front-end architecture to improve performance and reduce technical debt</li>
+        <li>Established the front-end testing strategy, lowering production defect rates</li>
+        <li>Led the MUI integration, consolidating UI patterns, removing redundant dependencies, and speeding up feature delivery</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Interactive Brokers <span class="role">Front-End Developer</span></h3>
+        <p class="meta"><span></span><time>May 2022 – Dec 2022</time></p>
+      </header>
+      <ul>
+        <li>Maintained and improved a shared Vue component library used across multiple applications</li>
+        <li>Proposed a micro front-end architecture so teams could build and ship independently</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Sittercity <span class="role">Senior Front End Software Engineer</span></h3>
+        <p class="meta"><span></span><time>Jan 2022 – May 2022</time></p>
+      </header>
+      <ul>
+        <li>Technical lead of the SEO &amp; Page Speed squad, driving site performance and search optimization work</li>
+        <li>Mentored junior engineers in Vue and Nuxt</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>CastleBranch <span class="role">Front-End Developer II</span></h3>
+        <p class="meta"><span></span><time>Dec 2018 – Oct 2021</time></p>
+      </header>
+      <ul>
+        <li>Designed, built, and distributed a reusable Vue 2 / Vuetify component library used across multiple applications, documented in Storybook</li>
+        <li>Mentored developers and led delivery of new applications and features</li>
+        <li>Led refactoring that removed costly third-party framework dependencies, lowering long-term costs</li>
+        <li>Improved accessibility and performance, and reviewed UX designs for feasibility</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Vanguard <span class="role">Front End Developer</span></h3>
+        <p class="meta"><span>Contract via LiquidHub</span><time>Aug 2016 – Nov 2017</time></p>
+      </header>
+      <ul>
+        <li>Built financial interfaces in AngularJS and Java, reaching 100% code coverage with JUnit, Cucumber, and Jasmine tests</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="two-up">
+    <div>
+      <h2>Mentoring</h2>
+      <p><strong>Udacity</strong> · Mentor &amp; Project Reviewer (freelance), 2016 – 2022</p>
+      <p class="muted">Reviewed 2,100+ student projects across front-end nanodegree programs; recognized as a top-performing mentor.</p>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <p><strong>B.S., Information Science</strong></p>
+      <p class="muted">The Pennsylvania State University</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

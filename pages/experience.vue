@@ -59,8 +59,10 @@
             <span class="font-semibold text-gray-900 tabular-nums">{{ r.dates }}</span>
             <span aria-hidden="true">·</span>
             <span class="tabular-nums">{{ r.duration }}</span>
-            <span aria-hidden="true">·</span>
-            <span>{{ r.location }}</span>
+            <template v-if="r.location">
+              <span aria-hidden="true">·</span>
+              <span>{{ r.location }}</span>
+            </template>
             <span class="domain">{{ r.domain }}</span>
           </p>
 
