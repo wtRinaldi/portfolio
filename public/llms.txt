@@ -1,0 +1,24 @@
+# William Rinaldi
+
+> Senior front-end developer with 10 years turning complex data into usable dashboards, analytics tools, and data-heavy interfaces in Vue, Nuxt, and TypeScript. Open to full-time front-end roles, especially on teams building data-heavy products.
+
+William has built front ends for healthcare, scientific, insurance, finance, compliance, and e-commerce platforms. His focus is data visualization (Chart.js, Plotly), large data tables, accessible component systems, and front-end testing (Vitest, Jest). Work includes front-end contributions to ZBEdge® Analytics, a clinical decision-support platform that won Zimmer Biomet's first GOLD Digital Health Award (2025).
+
+## Pages
+
+- [Home](https://williamrinaldi.com/): Overview, endorsements, and technical strengths
+- [Experience](https://williamrinaldi.com/experience): Roles, projects, and results from 2016 to present
+- [About](https://williamrinaldi.com/about): How William works and what he cares about
+- [Résumé (PDF)](https://williamrinaldi.com/WilliamRinaldi_resume.pdf): Two-page résumé
+
+## Writing
+
+- [Floating, Grouped, Stacked Bar Charts in PlotlyJS](https://williamrinaldi.com/blog/plotly-bar-chart): Building a banded range chart Plotly has no built-in trace for, using bar base and offsetgroup
+- [Vue vs React](https://williamrinaldi.com/blog/vue-vs-react): How Vue's v-model compares to React's controlled inputs, and why the difference adds up in a large app
+- [Get more done by leveraging your team](https://williamrinaldi.com/blog/leveraging-your-team): Advice from a first engineering manager that still shapes how William works
+
+## Contact
+
+- [Email](mailto:williamtrinaldi@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/wtrinaldi/)
+- [GitHub](https://github.com/wtRinaldi)
