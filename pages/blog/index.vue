@@ -14,14 +14,18 @@
         :to="featured._path"
         class="group mb-14 block overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
       >
-        <img
+        <!-- LCP image: load first, and serve a WebP sized to the card (max 768px wide) instead of the 1344px PNG -->
+        <NuxtImg
           v-if="featured.img"
           :src="featured.img"
           alt=""
           width="1344"
           height="760"
+          sizes="xs:100vw sm:640px md:768px"
+          format="webp"
+          fetchpriority="high"
           class="block h-auto w-full border-b border-gray-100"
-        >
+        />
         <div class="p-6 sm:p-8">
           <p class="m-0 mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-blue-600">Featured</p>
           <h2 class="m-0 text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight text-gray-900 group-hover:text-blue-700 transition-colors">
