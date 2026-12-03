@@ -8,6 +8,12 @@ const editMessageText = ref('')
 
 const API_BASE = import.meta.env.VITE_API_BASE;
 
+// Internal test page: keep it out of search results (also excluded from the sitemap)
+useHead({
+  title: 'Full Stack Test',
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }]
+})
+
 // Fetch all messages
 const fetchHealth = async () => {
   try {

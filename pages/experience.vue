@@ -192,12 +192,13 @@ definePageMeta({
   documentDriven: false
 })
 
-useHead({
-  title: 'William Rinaldi | Experience',
-  meta: [{
-    name: 'description',
-    content: 'Ten years of front-end work across healthcare, insurance, finance, and compliance: Vue, React, TypeScript, and data visualization.'
-  }]
+const description = 'Ten years of front-end work across healthcare, insurance, finance, and compliance: Vue, React, TypeScript, and data visualization.'
+
+useSeoMeta({
+  title: 'Experience',
+  description,
+  ogTitle: 'Experience | William Rinaldi',
+  ogDescription: description
 })
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

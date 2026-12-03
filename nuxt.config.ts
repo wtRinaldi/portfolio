@@ -2,6 +2,9 @@ export default defineNuxtConfig({
   ssr: true,
   nitro: {
     prerender: {
+      // Emit /experience as experience.html, not experience/index.html, so Netlify serves
+      // /experience directly instead of 301-redirecting to /experience/ (matches links + sitemap)
+      autoSubfolderIndex: false,
       crawlLinks: true,
       routes: [
         '/',
@@ -14,10 +17,10 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'William Rinaldi - Senior Front End Developer',
+      // Page titles come from each page; app.vue's titleTemplate appends " | William Rinaldi"
       meta: [{
         name: 'description',
-        content: 'Senior Front End Developer'
+        content: 'Senior front-end developer with 10 years turning complex data into usable dashboards, analytics tools, and data-heavy interfaces in Vue, Nuxt, and TypeScript.'
       }],
       htmlAttrs: {
         lang: 'en'
@@ -86,6 +89,11 @@ export default defineNuxtConfig({
 
   site: {
     url: 'https://williamrinaldi.com',
+    name: 'William Rinaldi',
+  },
+
+  sitemap: {
+    exclude: ['/fullstack-test']
   },
 
 pwa: {

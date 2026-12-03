@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Source for public/og-image.png (1200×630 link-preview image). Regenerate: npm run og:image -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face { font-family: Roboto; font-weight: 400; src: url('../public/fonts/roboto-v47-latin-regular.woff2') format('woff2'); }
+    @font-face { font-family: Roboto; font-weight: 600; src: url('../public/fonts/roboto-v47-latin-600.woff2') format('woff2'); }
+    @font-face { font-family: Roboto; font-weight: 900; src: url('../public/fonts/roboto-v47-latin-900.woff2') format('woff2'); }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      font-family: Roboto, sans-serif;
+      background: #f9fafb; /* gray-50 */
+      color: #111827;      /* gray-900 */
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 72px 80px 64px;
+      border-top: 14px solid #2563eb; /* blue-600, the site accent */
+    }
+
+    .eyebrow {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2563eb;
+    }
+
+    h1 {
+      margin-top: 24px;
+      white-space: nowrap; /* two lines, broken by hand below */
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .byline img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 5px #fff, 0 2px 10px rgba(17, 24, 39, 0.15);
+    }
+    .name { font-size: 34px; font-weight: 900; letter-spacing: -0.01em; }
+    .url  { margin-top: 4px; font-size: 24px; color: #4b5563; } /* gray-600 */
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <p class="eyebrow">Senior Front-End Developer · Vue · Nuxt · TypeScript</p>
+      <h1>I turn complex data into<br>interfaces people can actually use.</h1>
+    </div>
+    <div class="byline">
+      <img src="../public/william-rinaldi.jpg" alt="">
+      <div>
+        <p class="name">William Rinaldi</p>
+        <p class="url">williamrinaldi.com</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,5 +1,9 @@
 ---
 description: 'About William Rinaldi, a senior frontend developer who builds dashboards, analytics tools, and data-heavy interfaces.'
+head:
+  meta:
+    - property: 'og:title'
+      content: 'About | William Rinaldi'
 ---
 
 ::Paragraph

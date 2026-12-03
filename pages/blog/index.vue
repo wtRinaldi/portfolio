@@ -56,9 +56,13 @@ definePageMeta({
   documentDriven: false
 })
 
-useHead({
-  title: 'Writing | William Rinaldi',
-  meta: [{ name: 'description', content: 'Notes on building data-heavy interfaces, and the work around them.' }]
+const description = 'Notes on building data-heavy interfaces, and the work around them.'
+
+useSeoMeta({
+  title: 'Writing',
+  description,
+  ogTitle: 'Writing | William Rinaldi',
+  ogDescription: description
 })
 
 // Dates are ISO strings (YYYY-MM-DD), so a plain string sort is chronological.
