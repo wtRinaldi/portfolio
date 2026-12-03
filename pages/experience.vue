@@ -19,7 +19,7 @@
           >
             <Icon name="mdi:download" class="text-xl" aria-hidden="true" />
             Download résumé
-            <span class="text-sm font-normal text-blue-100">PDF</span>
+            <span class="text-sm font-normal text-white">PDF</span>
           </a>
           <a
             href="https://www.linkedin.com/in/wtrinaldi/"
